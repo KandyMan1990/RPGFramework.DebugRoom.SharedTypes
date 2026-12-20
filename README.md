@@ -16,3 +16,15 @@ reference, and Unity drops the references to it. Anything of yours that names th
   - `SCENARIO`: a scenario loaded to go; the module it was saved in follows, as after a load.
 
 The default module router routes all four, and the title's `DebugMenuOutcomes.DEBUG_ROOM`, in the Menu shared types.
+
+## Installation
+
+Add these lines to the `dependencies` in your project's `Packages/manifest.json`: the package's own line, and one for
+every framework package it uses, each at its release. Unity's Package Manager fetches a git package's dependencies only
+from a registry, never from their repositories, so they must be listed too. If another package's list has already added
+a line, it is the same line.
+
+```json
+"com.rpgframework.core.sharedtypes": "https://github.com/KandyMan1990/RPGFramework.Core.SharedTypes.git#v0.4.0",
+"com.rpgframework.debugroom.sharedtypes": "https://github.com/KandyMan1990/RPGFramework.DebugRoom.SharedTypes.git#v0.2.0"
+```
